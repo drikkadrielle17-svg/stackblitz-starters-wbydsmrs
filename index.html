@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PsicoTeste - Seu Guia Vocacional em Psicologia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff4d8d;
+            --secondary: #4a3f76;
+            --accent: #6ecbf5;
+            --light: #f9f5fd;
+            --dark: #2a2638;
+            --success: #6ce5a7;
+            --warning: #ffcc5c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9f5fd 0%, #e6f0fa 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(to right, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            padding: 30px 0;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+            transform: rotate(30deg);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M30,30 Q50,10 70,30 T90,50 T70,70 T30,70 T10,50 T30,30" fill="none" stroke="%236ecbf5" stroke-width="0.5" opacity="0.6"/></svg>');
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            background: linear-gradient(to right, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--secondary);
+        }
+        
+        /* Warning */
+        .warning {
+            background: linear-gradient(135deg, #fff 0%, #f9f5fd 100%);
+            border: 2px dashed var(--primary);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .warning i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .warning h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Test Container */
+        .test-container {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .test-title {
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+        
+        .question {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: var(--light);
+            border-radius: 18px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease;
+        }
+        
+        .question:hover {
+            transform: translateY(-5px);
+        }
+        
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            font-weight: 500;
+            display: inline;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .option {
+            background: white;
+            padding: 18px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent);
+        }
+        
+        .option.selected {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        
+        .option-number {
+            background: #eee;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .option.selected .option-number {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        
+        /* Buttons */
+        .btn {
+            background: linear-gradient(to right, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Result */
+        .result {
+            display: none;
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .result-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .result h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .area-name {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin: 20px 0;
+            font-weight: 700;
+        }
+        
+        .area-description {
+            margin-bottom: 25px;
+            line-height: 1.8;
+            text-align: left;
+            background: var(--light);
+            padding: 25px;
+            border-radius: 18px;
+        }
+        
+        .area-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .detail-card {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            flex: 1;
+            min-width: 250px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--accent);
+        }
+        
+        .detail-card h4 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--secondary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 40px 0;
+            border-radius: 30px 30px 0 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            color: var(--accent);
+        }
+        
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            text-align: left;
+        }
+        
+        .team-member {
+            padding: 5px 0;
+        }
+        
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .test-container, .result {
+                padding: 25px;
+            }
+            
+            .team-members {
+                grid-template-columns: 1fr;
+            }
+            
+            .test-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+        
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(to right, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <h1>Psico<span>Teste</span></h1>
+            </div>
+            <div class="tagline">
+                <p>Descubra sua vocação na psicologia</p>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container hero">
+        <h2>Encontre Sua Verdadeira Vocação em Psicologia</h2>
+        <p>Responda nosso teste elaborado por especialistas e descubra qual área da psicologia mais combina com sua personalidade, habilidades e interesses.</p>
+    </div>
+    
+    <div class="container">
+        <div class="warning">
+            <i class="fas fa-exclamation-circle"></i>
+            <h3>AVISO IMPORTANTE</h3>
+            <p>Este teste é apenas para fins de trabalho acadêmico e não substitui uma avaliação psicológica profissional. Os resultados são meramente informativos e não devem ser considerados como orientação vocacional definitiva. Para uma avaliação precisa, consulte um psicólogo profissional.</p>
+        </div>
+        
+        <div class="test-container fade-in" id="test-container">
+            <div class="test-header">
+                <h2 class="test-title">Teste Vocacional de Psicologia</h2>
+                <div class="completed-count" id="completed-count">0/15 respondidas</div>
+            </div>
+            
+            <!-- Todas as perguntas serão inseridas aqui via JavaScript -->
+        </div>
+        
+        <button class="btn" id="calculate-btn">Descobrir minha área! <i class="fas fa-arrow-right"></i></button>
+        
+        <div class="result" id="result">
+            <div class="result-icon">
+                <i class="fas fa-star"></i>
+            </div>
+            <h2>Seu Resultado</h2>
+            <div class="area-name" id="area-name">Psicologia Clínica</div>
+            <div class="area-description" id="area-description">
+                <p>Você demonstra forte inclinação para a Psicologia Clínica, que se concentra no diagnóstico, prevenção e tratamento de questões psicológicas. Suas respostas indicam que você tem interesse em ajudar pessoas individualmente, possui boa capacidade de escuta e empatia.</p>
+                <p>Profissionais desta área trabalham em consultórios particulares, clínicas, hospitais e instituições de saúde mental, utilizando diversas abordagens terapêuticas para auxiliar clientes em seu processo de autoconhecimento e superação de desafios emocionais.</p>
+            </div>
+            
+            <div class="area-details">
+                <div class="detail-card">
+                    <h4>Habilidades Recomendadas</h4>
+                    <ul>
+                        <li>Empatia e escuta ativa</li>
+                        <li>Capacidade de análise</li>
+                        <li>Ética profissional</li>
+                        <li>Comunicação verbal</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>Áreas de Atuação</h4>
+                    <ul>
+                        <li>Psicoterapia individual</li>
+                        <li>Psicologia hospitalar</li>
+                        <li>Clínicas especializadas</li>
+                        <li>Atendimento online</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>Formação Recomendada</h4>
+                    <ul>
+                        <li>Graduação em Psicologia</li>
+                        <li>Especialização na área clínica</li>
+                        <li>Formação em abordagens terapêuticas</li>
+                        <li>Supervisão clínica</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <button class="btn" id="restart-btn">Fazer Teste Novamente</button>
+        </div>
+    </div>
+    
+    <div class="scroll-top" id="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Equipe de Desenvolvimento</h3>
+                    <div class="team-members">
+                        <div class="team-member">Adrielle Andrade</div>
+                        <div class="team-member">Iasmin Eliza</div>
+                        <div class="team-member">Ivyna Vitoria</div>
+                        <div class="team-member">Maria Gabriela</div>
+                        <div class="team-member">Michele</div>
+                        <div class="team-member">Silvana Lemos</div>
+                        <div class="team-member">Tamile Lobo</div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Importante</h3>
+                    <p>Este teste não substitui a orientação de um profissional qualificado. Consulte sempre um psicólogo para decisões sobre carreira.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Informações</h3>
+                    <p>Projeto acadêmico desenvolvido para a disciplina de Orientação Vocacional.</p>
+                    <p>2025 - Avaliação Psicológica no Contexto da Orientação Vocacional</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>2025 - Avaliação Psicológica no Contexto da Orientação Vocacional</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Todas as áreas da psicologia
+        const psychologyAreas = [
+            {
+                id: 0,
+                name: "Psicologia Clínica",
+                description: "Atua no diagnóstico, prevenção e tratamento de problemas psicológicos. Trabalha com psicoterapia individual, em grupo ou familiar em consultórios, clínicas ou hospitais.",
+                skills: ["Empatia e escuta ativa", "Capacidade de análise", "Ética profissional", "Comunicação verbal"],
+                workplaces: ["Psicoterapia individual", "Psicologia hospitalar", "Clínicas especializadas", "Atendimento online"],
+                formation: ["Graduação em Psicologia", "Especialização na área clínica", "Formação em abordagens terapêuticas", "Supervisão clínica"]
+            },
+            {
+                id: 1,
+                name: "Psicologia Organizacional e do Trabalho",
+                description: "Atua em empresas, focando no comportamento humano no ambiente de trabalho. Desenvolve processos de recrutamento, treinamento, clima organizacional e saúde do trabalhador.",
+                skills: ["Liderança", "Gestão de pessoas", "Comunicação eficaz", "Resolução de conflitos"],
+                workplaces: ["Departamento de RH", "Consultoria organizacional", "Recrutamento e seleção", "Treinamento e desenvolvimento"],
+                formation: ["Graduação em Psicologia", "Especialização em Psicologia Organizacional", "Cursos em gestão de pessoas", "Experiência em empresas"]
+            },
+            {
+                id: 2,
+                name: "Psicologia Escolar/Educacional",
+                description: "Trabalha em instituições de ensino, auxiliando no desenvolvimento de alunos, orientando professores e desenvolvendo programas educacionais.",
+                skills: ["Paciência", "Criatividade", "Conhecimento pedagógico", "Comunicação com jovens"],
+                workplaces: ["Escolas públicas e privadas", "Orientação educacional", "Intervenção psicopedagógica", "Consultoria educacional"],
+                formation: ["Graduação em Psicologia", "Especialização em Psicologia Escolar", "Conhecimento em educação", "Experiência com crianças/adolescentes"]
+            },
+            {
+                id: 3,
+                name: "Psicologia Social",
+                description: "Estuda a interação entre pessoas e grupos em contextos sociais. Atua em comunidades, desenvolvendo projetos sociais e políticas públicas.",
+                skills: ["Sensibilidade social", "Trabalho em equipe", "Capacidade de mobilização", "Conhecimento de políticas públicas"],
+                workplaces: ["Projetos comunitários", "ONGs", "Políticas públicas", "Pesquisa social"],
+                formation: ["Graduação em Psicologia", "Especialização em Psicologia Social", "Experiência com comunidades", "Conhecimento em políticas sociais"]
+            },
+            {
+                id: 4,
+                name: "Psicologia do Esporte",
+                description: "Trabalha com atletas e equipes esportivas, desenvolvendo habilidades mentais para melhorar o desempenho esportivo e lidar com a pressão competitiva.",
+                skills: ["Conhecimento esportivo", "Motivação", "Resiliência", "Capacidade de trabalhar sob pressão"],
+                workplaces: ["Clubes esportivos", "Equipes competitivas", "Preparação mental de atletas", "Consultoria esportiva"],
+                formation: ["Graduação em Psicologia", "Especialização em Psicologia do Esporte", "Conhecimento em esportes", "Experiência com atletas"]
+            },
+            {
+                id: 5,
+                name: "Psicologia Jurídica",
+                description: "Atua no sistema judiciário, realizando avaliações psicológicas, elaborando laudos e acompanhando casos envolvendo adoção, guarda de filhos, etc.",
+                skills: ["Imparcialidade", "Rigor ético", "Capacidade de análise detalhada", "Conhecimento jurídico"],
+                workplaces: ["Fóruns e tribunais", "Varas da família", "Sistema penitenciário", "Perícia psicológica"],
+                formation: ["Graduação em Psicologia", "Especialização em Psicologia Jurídica", "Conhecimento das leis", "Experiência no sistema judiciário"]
+            },
+            {
+                id: 6,
+                name: "Neuropsicologia",
+                description: "Estuda as relações entre o cérebro e o comportamento humano. Atua na avaliação e reabilitação de pessoas com lesões ou doenças neurológicas.",
+                skills: ["Pensamento científico", "Capacidade analítica", "Paciência", "Conhecimento em neurologia"],
+                workplaces: ["Hospitais", "Clínicas de reabilitação", "Pesquisa acadêmica", "Institutos especializados"],
+                formation: ["Graduação em Psicologia", "Especialização em Neuropsicologia", "Conhecimento em neurologia", "Experiência com reabilitação"]
+            },
+            {
+                id: 7,
+                name: "Psicologia do Trânsito",
+                description: "Realiza avaliações psicológicas para motoristas, trabalha com educação no trânsito e pesquisa sobre comportamentos de risco.",
+                skills: ["Atenção aos detalhes", "Conhecimento de normas", "Capacidade de avaliação", "Consciência de segurança"],
+                workplaces: ["Centros de formação de condutores", "Departamentos de trânsito", "Clínicas de avaliação", "Pesquisa em segurança viária"],
+                formation: ["Graduação em Psicologia", "Especialização em Psicologia do Trânsito", "Conhecimento do Código de Trânsito", "Experiência em avaliação"]
+            },
+            {
+                id: 8,
+                name: "Psicologia Hospitalar",
+                description: "Atua em hospitais, dando suporte emocional a pacientes, familiares e equipes de saúde, auxiliando no enfrentamento de doenças e tratamentos.",
+                skills: ["Resiliência emocional", "Capacidade de suporte", "Trabalho em equipe multidisciplinar", "Manejo de situações críticas"],
+                workplaces: ["Hospitais gerais", "Hospitais especializados", "Unidades de terapia intensiva", "Cuidados paliativos"],
+                formation: ["Graduação em Psicologia", "Especialização em Psicologia Hospitalar", "Conhecimento em saúde", "Experiência em ambiente hospitalar"]
+            },
+            {
+                id: 9,
+                name: "Psicopedagogia",
+                description: "Investiga processos de aprendizagem e suas dificuldades, desenvolvendo intervenções para melhorar o desempenho escolar.",
+                skills: ["Paciência", "Criatividade pedagógica", "Capacidade diagnóstica", "Habilidade com métodos de ensino"],
+                workplaces: ["Escolas", "Clínicas psicopedagógicas", "Orientação educacional", "Atendimento individual"],
+                formation: ["Graduação em Psicologia ou Pedagogia", "Especialização em Psicopedagogia", "Conhecimento em educação", "Experiência com dificuldades de aprendizagem"]
+            },
+            {
+                id: 10,
+                name: "Psicologia Forense",
+                description: "Atua na interface entre a psicologia e o direito, avaliando indivíduos envolvidos em processos legais e auxiliando na elaboração de perfis psicológicos.",
+                skills: ["Capacidade analítica", "Imparcialidade", "Conhecimento jurídico", "Habilidade com avaliações"],
+                workplaces: ["Perícia criminal", "Elaboração de perfis", "Assessoria jurídica", "Sistema prisional"],
+                formation: ["Graduação em Psicologia", "Especialização em Psicologia Forense", "Conhecimento do sistema legal", "Experiência em avaliação criminal"]
+            },
+            {
+                id: 11,
+                name: "Psicologia da Saúde",
+                description: "Foca na promoção de saúde e prevenção de doenças, trabalhando com comportamentos relacionados à saúde e adesão a tratamentos médicos.",
+                skills: ["Conhecimento em saúde pública", "Capacidade de promoção de saúde", "Habilidades educativas", "Trabalho interdisciplinar"],
+                workplaces: ["Unidades básicas de saúde", "Programas de saúde pública", "Clínicas de prevenção", "Promoção de qualidade de vida"],
+                formation: ["Graduação em Psicologia", "Especialização em Psicologia da Saúde", "Conhecimento em saúde pública", "Experiência em promoção de saúde"]
+            },
+            {
+                id: 12,
+                name: "Psicologia do Desenvolvimento",
+                description: "Estuda o desenvolvimento humano ao longo da vida, desde a infância até a terceira idade, investigando mudanças físicas, cognitivas e psicossociais.",
+                skills: ["Paciência", "Observação", "Conhecimento das fases do desenvolvimento", "Habilidade com diferentes faixas etárias"],
+                workplaces: ["Pesquisa acadêmica", "Intervenção precoce", "Consultoria educacional", "Programas para idosos"],
+                formation: ["Graduação em Psicologia", "Especialização em Desenvolvimento Humano", "Conhecimento das teorias do desenvolvimento", "Experiência com diferentes idades"]
+            }
+        ];
+
+        // Perguntas do teste
+        const questions = [
+            "Como você se vê trabalhando?",
+            "Qual ambiente de trabalho mais te atrai?",
+            "O que mais te motiva profissionalmente?",
+            "Como você lida com desafios?",
+            "Qual sua principal habilidade?",
+            "Qual aspecto você considera mais importante no trabalho?",
+            "Como você prefere se comunicar?",
+            "O que te deixa mais satisfeito(a) no trabalho?",
+            "Como você toma decisões importantes?",
+            "Qual é seu estilo de aprendizagem preferido?",
+            "Como você reage sob pressão?",
+            "Qual tipo de problema você preferiria resolver?",
+            "Como você lida com regras e estrutura?",
+            "Qual é sua abordagem para ajudar os outros?",
+            "O que você valoriza mais em um ambiente de trabalho?"
+        ];
+
+        // Opções de resposta para cada pergunta (cada opção está vinculada a uma área)
+        const options = [
+            ["Ajudando pessoas individualmente", "Otimizando processos organizacionais", "Trabalhando com crianças/adolescentes", "Trabalhando com comunidades", "Trabalhando com alto desempenho", "Avaliando situações complexas", "Estudando o cérebro e comportamento", "Educando e prevenindo problemas", "Trabalhando em ambiente de saúde", "Ensinando e facilitando aprendizados", "Analisando comportamentos criminosos", "Promovendo hábitos saudáveis", "Estudando o desenvolvimento humano", "Pesquisando e inovando", "Criando e implementando programas"],
+            ["Consultório particular", "Empresas e organizações", "Escolas e universidades", "Comunidades e ONGs", "Clubes esportivos", "Fóruns e tribunais", "Laboratórios de pesquisa", "Centros de formação de condutores", "Hospitais e clínicas", "Espaços educacionais", "Ambientes forenses", "Unidades de saúde", "Centros de pesquisa", "Ambientes corporativos", "Diversos contextos"],
+            ["Ver pessoas superando problemas", "Contribuir para o sucesso organizacional", "Auxiliar no desenvolvimento de outros", "Promover transformação social", "Atingir metas e resultados", "Garantir justiça e direitos", "Compreender o funcionamento mental", "Promover segurança e prevenção", "Oferecer conforto em momentos difíceis", "Facilitar processos de aprendizagem", "Contribuir para a justiça", "Promover saúde e bem-estar", "Compreender o desenvolvimento humano", "Gerar conhecimento novo", "Implementar mudanças positivas"],
+            ["Ouvindo com empatia", "Planejando estrategicamente", "Criando métodos educativos", "Mobilizando pessoas", "Superando limites", "Analisando detalhadamente", "Investigando cientificamente", "Seguindo protocolos", "Acolhendo emocionalmente", "Adaptando métodos de ensino", "Seguindo procedimentos legais", "Educando para prevenção", "Observando padrões", "Testando hipóteses", "Adequando-se às necessidades"],
+            ["Capacidade de escuta", "Liderança e gestão", "Didática e comunicação", "Sensibilidade social", "Foco e disciplina", "Imparcialidade e ética", "Capacidade analítica", "Paciência e perseverança", "Resiliência emocional", "Criatividade pedagógica", "Rigor analítico", "Habilidades educativas", "Paciência observacional", "Curiosidade científica", "Flexibilidade"],
+            ["Relação de confiança", "Resultados e eficiência", "Desenvolvimento contínuo", "Impacto social", "Performance e excelência", "Justiça e equidade", "Precisão e rigor científico", "Segurança e prevenção", "Humanização do cuidado", "Acessibilidade educacional", "Justiça e imparcialidade", "Promoção da saúde", "Compreensão do desenvolvimento", "Inovação e descoberta", "Adaptação e aplicação"],
+            ["Conversas individuais profundas", "Reuniões e apresentações", "Aulas e palestras", "Dinâmicas grupais", "Feedback direto e objetivo", "Relatórios e documentos formais", "Artigos e publicações", "Orientações claras e diretas", "Diálogo empático", "Atividades interativas", "Laudos e documentos legais", "Educação em saúde", "Observação sistemática", "Metodologia científica", "Comunicação adaptativa"],
+            ["Ver a evolução de um paciente", "Alcançar metas organizacionais", "Contribuir para o sucesso de alunos", "Ver mudanças na comunidade", "Conquistas e vitórias", "Resolução justa de casos", "Descobertas científicas", "Redução de acidentes", "Melhora no estado de pacientes", "Superação de dificuldades de aprendizado", "Resolução de casos complexos", "Melhora nos indicadores de saúde", "Compreensão de fenômenos do desenvolvimento", "Avanços no conhecimento", "Aplicação bem-sucedida de teorias"],
+            ["Baseado na intuição e experiência", "Analisando dados e projeções", "Considerando o impacto educacional", "Consultando a comunidade", "Focando no resultado", "Seguindo normas e regulamentos", "Baseado em evidências científicas", "Seguindo protocolos estabelecidos", "Considerando o bem-estar emocional", "Adaptando à situação de aprendizagem", "Seguindo procedimentos legais", "Baseado em evidências de saúde", "Considerando a fase de desenvolvimento", "Baseado em método científico", "Considerando o contexto específico"],
+            ["Através da experiência prática", "Estudando casos de sucesso", "Ensinando aos outros", "Aprendendo em grupo", "Desafios competitivos", "Análise de casos complexos", "Leitura e pesquisa", "Seguindo instruções precisas", "Através da relação com outros", "Métodos interativos", "Estudo de casos jurídicos", "Programas de educação em saúde", "Observação do comportamento", "Experimentação controlada", "Aplicação em contextos reals"],
+            ["Mantendo a calma e serenidade", "Focando na solução", "Buscando apoio da equipe", "Mobilizando recursos comunitários", "Enxergando como oportunidade", "Seguindo protocolos rigorosos", "Analisando metodicamente", "Seguindo procedimentos de segurança", "Oferecendo suporte emocional", "Adaptando o plano de ensino", "Mantendo a imparcialidade", "Educando para o autocuidado", "Observando as reações", "Mantendo o rigor metodológico", "Ajustando as estratégias"],
+            ["Problemas emocionais complexos", "Desafios organizacionais", "Dificuldades de aprendizagem", "Questões sociais urgentes", "Desafios de performance", "Casos jurídicos intricados", "Questões neuropsicológicas", "Comportamentos de risco no trânsito", "Adaptação à doença", "Barreiras educacionais", "Comportamento criminoso", "Problemas de saúde pública", "Atrasos no desenvolvimento", "Problemas de pesquisa complexos", "Implementação de programas"],
+            ["Respeito absoluto às regras", "Adaptação quando necessário", "Criação de novas estruturas", "Questionamento das estruturas existentes", "Foco na excelência dentro das regras", "Rigoroso cumprimento de normas", "Seguindo métodos científicos", "Adesão estrita a protocolos", "Priorizando o bem-estar sobre regras", "Flexibilidade conforme necessidades", "Estrita aderência à lei", "Seguindo diretrizes de saúde", "Observação de padrões de desenvolvimento", "Seguindo o método científico", "Adaptação de diretrizes"],
+            ["Oferecendo apoio emocional", "Orientando estrategicamente", "Educando e ensinando", "Mobilizando coletivamente", "Desafiando para superação", "Avaliando imparcialmente", "Investigando causas profundas", "Prevenindo problemas", "Confortando e acolhendo", "Facilitando a aprendizagem", "Analisando comportamentos", "Promovendo saúde", "Observando o desenvolvimento", "Pesquisando soluções", "Implementando intervenções"],
+            ["Ambiente tranquilo e seguro", "Estrutura clara e organizada", "Ambiente dinâmico e criativo", "Espaço comunitário e colaborativo", "Ambiente competitivo e desafiador", "Ambiente formal e regulamentado", "Laboratório controlado", "Ambiente seguro e previsível", "Ambiente de cuidado e apoio", "Espaço de aprendizagem", "Ambiente jurídico formal", "Contexto de promoção da saúde", "Ambiente de observação", "Laboratório de pesquisa", "Diversos ambientes"]
+        ];
+
+        // Variável para armazenar as respostas
+        let userAnswers = new Array(questions.length).fill(null);
+        let answeredCount = 0;
+
+        // Inicializar o teste
+        function initTest() {
+            const testContainer = document.getElementById('test-container');
+            
+            // Adicionar cabeçalho do teste
+            const testHeader = document.createElement('div');
+            testHeader.className = 'test-header';
+            testHeader.innerHTML = `
+                <h2 class="test-title">Teste Vocacional de Psicologia</h2>
+                <div class="completed-count" id="completed-count">${answeredCount}/${questions.length} respondidas</div>
+            `;
+            
+            testContainer.appendChild(testHeader);
+            
+            // Adicionar todas as perguntas
+            questions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                questionElement.id = `question-${index}`;
+                
+                questionElement.innerHTML = `
+                    <div>
+                        <span class="question-number">${index + 1}</span>
+                        <h3 class="question-text">${question}</h3>
+                    </div>
+                `;
+                
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'options';
+                
+                options[index].forEach((option, optionIndex) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    optionElement.innerHTML = `
+                        <div class="option-number">${optionIndex + 1}</div>
+                        <div class="option-text">${option}</div>
+                    `;
+                    optionElement.dataset.area = optionIndex % psychologyAreas.length;
+                    optionElement.dataset.question = index;
+                    optionElement.dataset.option = optionIndex;
+                    
+                    optionElement.addEventListener('click', function() {
+                        selectOption(this);
+                    });
+                    
+                    optionsContainer.appendChild(optionElement);
+                });
+                
+                questionElement.appendChild(optionsContainer);
+                testContainer.appendChild(questionElement);
+            });
+            
+            // Atualizar contador de respostas
+            updateCompletedCount();
+        }
+
+        // Selecionar uma opção
+        function selectOption(optionElement) {
+            const questionIndex = parseInt(optionElement.dataset.question);
+            const optionIndex = parseInt(optionElement.dataset.option);
+            
+            // Desselecionar outras opções nesta pergunta
+            const siblings = document.querySelectorAll(`.option[data-question="${questionIndex}"]`);
+            siblings.forEach(sib => sib.classList.remove('selected'));
+            
+            // Selecionar esta opção
+            optionElement.classList.add('selected');
+            
+            // Salvar resposta
+            if (userAnswers[questionIndex] === null) {
+                answeredCount++;
+            }
+            userAnswers[questionIndex] = parseInt(optionElement.dataset.area);
+            
+            // Atualizar contador
+            updateCompletedCount();
+        }
+
+        // Atualizar contador de respostas
+        function updateCompletedCount() {
+            document.getElementById('completed-count').textContent = `${answeredCount}/${questions.length} respondidas`;
+        }
+
+        // Calcular resultado
+        function calculateResult() {
+            // Verificar se todas as perguntas foram respondidas
+            if (answeredCount < questions.length) {
+                alert('Por favor, responda todas as perguntas antes de ver seu resultado!');
+                // Rolar para a primeira pergunta não respondida
+                for (let i = 0; i < userAnswers.length; i++) {
+                    if (userAnswers[i] === null) {
+                        document.getElementById(`question-${i}`).scrollIntoView({ behavior: 'smooth' });
+                        break;
+                    }
+                }
+                return;
+            }
+            
+            // Calcular a área com mais votos
+            const areaVotes = new Array(psychologyAreas.length).fill(0);
+            
+            userAnswers.forEach(areaIndex => {
+                areaVotes[areaIndex]++;
+            });
+            
+            // Encontrar a área com mais votos
+            let maxVotes = 0;
+            let resultAreaIndex = 0;
+            
+            for (let i = 0; i < areaVotes.length; i++) {
+                if (areaVotes[i] > maxVotes) {
+                    maxVotes = areaVotes[i];
+                    resultAreaIndex = i;
+                }
+            }
+            
+            // Exibir resultado
+            showResult(resultAreaIndex);
+        }
+
+        // Mostrar resultado
+        function showResult(areaIndex) {
+            const resultArea = psychologyAreas[areaIndex];
+            document.getElementById('area-name').textContent = resultArea.name;
+            document.getElementById('area-description').innerHTML = `
+                <p>Você demonstra forte inclinação para a ${resultArea.name}, que ${resultArea.description.toLowerCase()}</p>
+                <p>Suas respostas indicam que você possui habilidades compatíveis com esta área e valoriza aspectos relacionados a este campo de atuação.</p>
+            `;
+            
+            // Atualizar detalhes da área
+            const detailsContainer = document.querySelector('.area-details');
+            detailsContainer.innerHTML = `
+                <div class="detail-card">
+                    <h4>Habilidades Recomendadas</h4>
+                    <ul>
+                        ${resultArea.skills.map(skill => `<li>${skill}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>Áreas de Atuação</h4>
+                    <ul>
+                        ${resultArea.workplaces.map(workplace => `<li>${workplace}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>Formação Recomendada</h4>
+                    <ul>
+                        ${resultArea.formation.map(form => `<li>${form}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            
+            // Mostrar resultado e esconder teste
+            document.getElementById('test-container').style.display = 'none';
+            document.getElementById('calculate-btn').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+            
+            // Rolar para o resultado
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Reiniciar teste
+        function restartTest() {
+            // Reiniciar variáveis
+            userAnswers = new Array(questions.length).fill(null);
+            answeredCount = 0;
+            
+            // Desselecionar todas as opções
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Mostrar teste e esconder resultado
+            document.getElementById('test-container').style.display = 'block';
+            document.getElementById('calculate-btn').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            
+            // Atualizar contador
+            updateCompletedCount();
+            
+            // Rolar para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Botão de scroll para o topo
+        function initScrollTop() {
+            const scrollTopBtn = document.getElementById('scroll-top');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollTopBtn.classList.add('show');
+                } else {
+                    scrollTopBtn.classList.remove('show');
+                }
+            });
+            
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // Inicializar o teste quando a página carregar
+        window.onload = function() {
+            initTest();
+            initScrollTop();
+            
+            // Adicionar evento ao botão
+            document.getElementById('calculate-btn').addEventListener('click', calculateResult);
+            document.getElementById('restart-btn').addEventListener('click', restartTest);
+        };
+    </script>
+</body>
+</html>
